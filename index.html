@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dae Kang — Product & Growth Marketing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0D1B2A;
+      --cream:  #F0EDE6;
+      --slate:  #4A6274;
+      --gold:   #C9A84C;
+      --light:  #D9D5CC;
+      --white:  #FAFAF8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 3rem;
+      background: rgba(13, 27, 42, 0.96);
+      backdrop-filter: blur(6px);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      color: var(--cream);
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--light);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex; align-items: center;
+      padding: 7rem 3rem 4rem;
+    }
+    .hero-inner { max-width: 760px; }
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      color: var(--cream);
+      line-height: 1.08;
+      margin-bottom: 1.4rem;
+    }
+    .hero-title {
+      font-size: 1.15rem;
+      color: var(--slate);
+      font-weight: 300;
+      margin-bottom: 2rem;
+      max-width: 560px;
+    }
+    .hero-contacts { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .hero-contact-btn {
+      padding: 0.6rem 1.4rem;
+      border: 1px solid var(--slate);
+      color: var(--light);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      transition: border-color 0.2s, color 0.2s;
+      border-radius: 2px;
+    }
+    .hero-contact-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* SECTION SHARED */
+    section { padding: 5.5rem 3rem; }
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      color: var(--navy);
+      margin-bottom: 3rem;
+    }
+    .content-max { max-width: 860px; margin: 0 auto; }
+
+    /* ABOUT */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .about-bio {
+      font-size: 1.05rem;
+      color: #2a3a4a;
+      line-height: 1.8;
+    }
+    .about-bio p + p { margin-top: 1rem; }
+    .skills-grid { display: flex; flex-direction: column; gap: 1.2rem; }
+    .skill-item {}
+    .skill-label {
+      display: flex; justify-content: space-between;
+      font-size: 0.82rem; font-weight: 500;
+      margin-bottom: 0.4rem;
+      color: var(--navy);
+    }
+    .skill-bar {
+      height: 3px;
+      background: var(--light);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 2px;
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* EXPERIENCE — timeline */
+    #experience { background: var(--cream); }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 0; top: 0.4rem; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+    .timeline-item {
+      position: relative;
+      padding-bottom: 3rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .timeline-item.visible { opacity: 1; transform: none; }
+    .timeline-dot {
+      position: absolute; left: -2rem;
+      top: 0.35rem;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--cream);
+      margin-left: -4.5px;
+    }
+    .job-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.2rem; }
+    .job-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--navy);
+    }
+    .job-dates {
+      font-size: 0.76rem;
+      color: var(--slate);
+      letter-spacing: 0.06em;
+    }
+    .job-company {
+      font-size: 0.88rem;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+    }
+    .job-desc {
+      font-size: 0.95rem;
+      color: #374a5a;
+      line-height: 1.75;
+    }
+    .job-desc li { margin-left: 1.2rem; margin-top: 0.3rem; }
+
+    /* EDUCATION */
+    #education { background: var(--navy); }
+    #education .section-heading { color: var(--cream); }
+    .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    .edu-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,168,76,0.25);
+      padding: 1.8rem;
+      border-radius: 3px;
+      transition: border-color 0.2s;
+    }
+    .edu-card:hover { border-color: var(--gold); }
+    .edu-degree {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--cream);
+      margin-bottom: 0.4rem;
+    }
+    .edu-school { color: var(--gold); font-size: 0.88rem; font-weight: 500; }
+    .edu-year { color: var(--slate); font-size: 0.8rem; margin-top: 0.3rem; }
+
+    /* SKILLS SECTION */
+    #skills-section { background: var(--white); }
+    .skills-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2rem; }
+    .tag {
+      padding: 0.35rem 0.9rem;
+      border: 1px solid var(--light);
+      font-size: 0.8rem;
+      color: var(--slate);
+      border-radius: 2px;
+      background: var(--cream);
+    }
+    .skills-category { margin-bottom: 1.8rem; }
+    .skills-category-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    /* CONTACT */
+    #contact { background: var(--cream); text-align: center; }
+    .contact-lead {
+      max-width: 500px; margin: 0 auto 2.5rem;
+      font-size: 1.05rem; color: #3a4a5a;
+    }
+    .contact-cta {
+      display: inline-block;
+      padding: 1rem 2.8rem;
+      background: var(--gold);
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      border-radius: 2px;
+      transition: opacity 0.2s;
+    }
+    .contact-cta:hover { opacity: 0.88; }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy);
+      color: var(--slate);
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { gap: 1.2rem; }
+      section { padding: 4rem 1.4rem; }
+      #hero { padding: 6rem 1.4rem 3rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .job-header { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .timeline-item { opacity: 1; transform: none; }
+      .skill-fill { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-logo">DK</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills-section">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Product & Growth Marketing Leader</p>
+      <h1 class="hero-name">Dae<br/>Kang</h1>
+      <p class="hero-title">Driving growth through data-driven campaigns, product-led marketing, and go-to-market strategy — from DoorDash to Amazon.</p>
+      <div class="hero-contacts">
+        <a class="hero-contact-btn" href="mailto:dkang2935@gmail.com">dkang2935@gmail.com</a>
+        <a class="hero-contact-btn" href="https://www.linkedin.com/in/dae-kang/" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="content-max">
+      <p class="section-label">About</p>
+      <h2 class="section-heading">Who I Am</h2>
+      <div class="about-grid">
+        <div class="about-bio">
+          <p>I'm a product and growth marketing leader with experience spanning e-commerce, fintech, and consumer tech. I specialize in building campaigns that move the needle — from large-scale GTM launches to precision CRM automation targeting millions of users.</p>
+          <p>At DoorDash, I drove product-led growth for DashPass, launching campaigns that generated over $70M in GMV. At Amazon, I own the Promotions Product Roadmap, defining positioning and messaging for SMB and enterprise customers.</p>
+          <p>I'm equally at home in SQL pulling real-time dashboards as I am in a strategy session defining audience segmentation or writing campaign briefs.</p>
+        </div>
+        <div class="skills-grid" id="skills-bars">
+          <div class="skill-item">
+            <div class="skill-label"><span>Go-to-Market Strategy</span><span>95%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>Product Marketing</span><span>93%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="93"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>CRM & Lifecycle Marketing</span><span>90%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>SQL & Data Analysis</span><span>85%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>A/B Experimentation</span><span>88%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="content-max">
+      <p class="section-label">Experience</p>
+      <h2 class="section-heading">Where I've Worked</h2>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="job-header">
+            <span class="job-title">Product Marketing Manager</span>
+            <span class="job-dates">Aug 2025 — Present</span>
+          </div>
+          <p class="job-company">Amazon · Seattle, WA</p>
+          <div class="job-desc">
+            <ul>
+              <li>Own the Promotions Product Roadmap, defining positioning and messaging for SSR, SMB, and enterprise customers.</li>
+              <li>Led the first single-human multi-user activation marketing campaign, increasing engagement and activation by 16%.</li>
+              <li>Planned the first category-focused end-to-end promotion campaign for small businesses, driving 12% in new-to-category purchases.</li>
+              <li>Executed the first GTM engagement promotion for enterprise consumers, defining the most incremental audience for upsell products.</li>
+              <li>Executed B2B promotion targeting & segmentation strategies using customer personas, usage data, and market analysis to increase conversion rates and ROI.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="job-header">
+            <span class="job-title">Senior Growth Marketing Associate</span>
+            <span class="job-dates">Sept 2022 — Aug 2025</span>
+          </div>
+          <p class="job-company">DoorDash · Seattle, WA</p>
+          <div class="job-desc">
+            <ul>
+              <li>Drove product-led growth for DashPass, DoorDash's consumer subscription product.</li>
+              <li>Launched a $1M GTM lifecycle campaign generating 100K+ incremental DashPass signups and over $50M in GMV.</li>
+              <li>Built an automated GTM campaign via SQL targeting 20M+ users with A/B experimentation, generating $20M in GMV.</li>
+              <li>Launched a 4-week promotion program generating $13M+ in incremental GMV, reducing churn by 1%, and driving 400K+ incremental orders.</li>
+              <li>Launched a $5M promotion campaign driving 50K+ incremental signups, $7M in GMV, and 400K incremental orders.</li>
+              <li>Built a real-time SQL dashboard tracking promo redemptions, spend, and errors — critical in identifying an automation issue.</li>
+              <li>Operationally launched DoorDash's first holiday program: 20+ Figma banners, 10 marketing campaigns, 3 weeks of weekly spend tracking.</li>
+              <li>Led a global GTM campaign in partnership with New York Times, HBO Max, and Lyft.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="job-header">
+            <span class="job-title">Marketing Analytics Associate</span>
+            <span class="job-dates">July 2021 — Sept 2022</span>
+          </div>
+          <p class="job-company">JP Morgan · Seattle, WA</p>
+          <div class="job-desc">
+            <ul>
+              <li>Collaborated with product managers in an agile environment to plan, test, and validate products.</li>
+              <li>Supported product owners in translating business needs into measurable analytics strategies.</li>
+              <li>Conducted data analysis using Adobe Analytics to identify product issues and optimize user experience.</li>
+              <li>Leveraged advanced Excel formulas to analyze customer behavioral data, driving insights for strategic initiatives.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="job-header">
+            <span class="job-title">Performance Marketing Associate</span>
+            <span class="job-dates">Jan 2020 — June 2021</span>
+          </div>
+          <p class="job-company">Superbolt · New York, NY</p>
+          <div class="job-desc">
+            <ul>
+              <li>Wrote SQL scripts on Metabase to create live dashboards analyzing Facebook and Google Ads KPIs.</li>
+              <li>Identified campaign bottlenecks using data, reducing overall spend by 10% and improving CPA by 15%.</li>
+              <li>Led client audits coordinating across teams, increasing company revenue by 10%.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="content-max">
+      <p class="section-label">Education</p>
+      <h2 class="section-heading">Academic Background</h2>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <p class="edu-degree">M.S. in Marketing (Marketing Analytics)</p>
+          <p class="edu-school">New York University · New York, NY</p>
+          <p class="edu-year">Sept 2019 — May 2021</p>
+        </div>
+        <div class="edu-card">
+          <p class="edu-degree">B.S. in Psychology & Economics</p>
+          <p class="edu-school">University of Washington · Seattle, WA</p>
+          <p class="edu-year">Sept 2015 — June 2019</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills-section">
+    <div class="content-max">
+      <p class="section-label">Skills</p>
+      <h2 class="section-heading">What I Work With</h2>
+
+      <div class="skills-category">
+        <p class="skills-category-label">Marketing & Strategy</p>
+        <div class="skills-tags">
+          <span class="tag">Go-to-Market Strategy</span>
+          <span class="tag">Product Marketing</span>
+          <span class="tag">Growth Marketing</span>
+          <span class="tag">Promotion Marketing</span>
+          <span class="tag">B2B Marketing</span>
+          <span class="tag">B2C Marketing</span>
+          <span class="tag">CRM — Braze & Iterable</span>
+          <span class="tag">A/B Experimentation</span>
+          <span class="tag">Lifecycle Marketing</span>
+          <span class="tag">Stakeholder Management</span>
+          <span class="tag">Cross-functional Collaboration</span>
+        </div>
+      </div>
+
+      <div class="skills-category">
+        <p class="skills-category-label">Data & Analytics</p>
+        <div class="skills-tags">
+          <span class="tag">SQL / MySQL / SQLite</span>
+          <span class="tag">Google Analytics</span>
+          <span class="tag">Adobe Analytics</span>
+          <span class="tag">Tableau</span>
+          <span class="tag">Metabase</span>
+          <span class="tag">Mode</span>
+          <span class="tag">Excel (Pivot, VLOOKUP)</span>
+          <span class="tag">SPSS</span>
+          <span class="tag">Qualtrics</span>
+          <span class="tag">Facebook Business</span>
+        </div>
+      </div>
+
+      <div class="skills-category">
+        <p class="skills-category-label">Technical & Design</p>
+        <div class="skills-tags">
+          <span class="tag">Python 3</span>
+          <span class="tag">HTML5 & CSS</span>
+          <span class="tag">Figma</span>
+          <span class="tag">Adobe Photoshop</span>
+          <span class="tag">Adobe Illustrator</span>
+          <span class="tag">G-Suite</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="content-max">
+      <p class="section-label">Contact</p>
+      <h2 class="section-heading">Let's Connect</h2>
+      <p class="contact-lead">Open to new opportunities, collaborations, or just a good conversation about growth marketing and data-driven strategy.</p>
+      <a class="contact-cta" href="mailto:dkang2935@gmail.com">Send me an email</a>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Dae Kang — Built with care.
+  </footer>
+
+  <script>
+    const skillsSection = document.getElementById('skills-bars');
+    const fills = document.querySelectorAll('.skill-fill');
+    const skillObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          fills.forEach(f => { f.style.width = f.dataset.width + '%'; });
+          skillObs.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+    if (skillsSection) skillObs.observe(skillsSection);
+
+    const timelineItems = document.querySelectorAll('.timeline-item');
+    const tlObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.15 });
+    timelineItems.forEach(item => tlObs.observe(item));
+  </script>
+</body>
+</html>
